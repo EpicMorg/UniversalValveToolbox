@@ -2,6 +2,7 @@
   "appid": 620,
   "name": "Portal 2: SDK",
   "bin": "portal2.exe",
+  "gameDir": "portal2",
   "tools": [
     {
       "args": "-steam -game portal2",
@@ -49,4 +50,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

@@ -2,6 +2,7 @@
   "appid": 286080,
   "name": "Thinking with Time Machine: SDK",
   "bin": "portal2.exe",
+  "gameDir": "TWTM",
   "tools": [
     {
       "args": "-steam -game TWTM",
@@ -44,4 +45,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

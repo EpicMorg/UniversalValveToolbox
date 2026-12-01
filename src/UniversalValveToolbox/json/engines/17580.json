@@ -2,6 +2,7 @@
   "appid": 17580,
   "name": "Dystopia: SDK",
   "bin": "bin\\win32\\dystopia.exe",
+  "gameDir": "dystopia",
   "tools": [
     {
       "args": "",
@@ -34,4 +35,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

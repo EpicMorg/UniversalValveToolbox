@@ -2,6 +2,7 @@
   "appid": 587650,
   "name": "Half-Life 2: DownFall: SDK",
   "bin": "hl2.exe",
+  "gameDir": "downfall",
   "tools": [
     {
       "args": "",
@@ -39,4 +40,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

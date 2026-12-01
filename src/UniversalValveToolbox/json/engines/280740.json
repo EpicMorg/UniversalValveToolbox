@@ -2,6 +2,7 @@
   "appid": 280740,
   "name": "Aperture Tag: SDK",
   "bin": "portal2.exe",
+  "gameDir": "aperturetag",
   "tools": [
     {
       "args": "-steam -game aperturetag",
@@ -44,4 +45,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

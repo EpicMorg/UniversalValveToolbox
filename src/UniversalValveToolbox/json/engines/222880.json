@@ -2,6 +2,7 @@
   "appid": 222880,
   "name": "Insurgency: SDK",
   "bin": "insurgency.exe",
+  "gameDir": "insurgency",
   "tools": [
     {
       "args": "",
@@ -44,4 +45,4 @@
       "name": "Run Game (x64)"
     }
   ]
-}
+}

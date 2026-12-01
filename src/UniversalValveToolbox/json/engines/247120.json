@@ -2,6 +2,7 @@
   "appid": 247120,
   "name": "Portal 2 Sixense Perceptual Pack: SDK",
   "bin": "portal2.exe",
+  "gameDir": "portal2_sixense",
   "tools": [
     {
       "args": "",
@@ -39,4 +40,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

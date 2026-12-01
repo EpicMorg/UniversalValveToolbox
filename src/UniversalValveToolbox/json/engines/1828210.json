@@ -2,6 +2,7 @@
   "appid": 1828210,
   "name": "Requiem Of Science: SDK",
   "bin": "hl2.exe",
+  "gameDir": "hl2ss",
   "tools": [
     {
       "args": "",
@@ -39,4 +40,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

@@ -2,6 +2,7 @@
   "appid": 1255980,
   "name": "Portal Reloaded: SDK",
   "bin": "portal2.exe",
+  "gameDir": "portalreloaded",
   "tools": [
     {
       "args": "",
@@ -39,4 +40,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

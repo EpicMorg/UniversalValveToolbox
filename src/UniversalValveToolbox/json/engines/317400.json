@@ -2,6 +2,7 @@
   "appid": 317400,
   "name": "Portal Stories: Mel: SDK",
   "bin": "portal2.exe",
+  "gameDir": "portal_stories",
   "tools": [
     {
       "args": "",
@@ -39,4 +40,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

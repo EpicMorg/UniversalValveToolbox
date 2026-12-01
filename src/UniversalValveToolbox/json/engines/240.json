@@ -2,6 +2,7 @@
   "appid": 240,
   "name": "Counter-Strike Source: SDK",
   "bin": "cstrike_win64.exe",
+  "gameDir": "cstrike",
   "altBins": [
     "hl2.exe"
   ],
@@ -82,4 +83,4 @@
       "name": "Run Game (32-bit)"
     }
   ]
-}
+}

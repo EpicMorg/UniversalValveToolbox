@@ -2,6 +2,7 @@
   "appid": 280,
   "name": "Half-Life Source: SDK",
   "bin": "hl2.exe",
+  "gameDir": "hl1",
   "tools": [
     {
       "args": "",
@@ -34,4 +35,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

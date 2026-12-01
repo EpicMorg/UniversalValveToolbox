@@ -11,20 +11,27 @@ namespace UniversalValveToolbox.Utils {
     internal static class EnvUtils {
         public const int SfmAppId = 1840;
 
-        /// <summary>Variables for a launch: none without a project; the SFM set only for SFM.</summary>
+        /// <summary>
+        /// Variables for a launch: the project's folder, or, without a project, the engine's own game folder
+        /// (GameDir) so the SDK tools find the game in bundle mode. The SFM set only for SFM with a project.
+        /// </summary>
         public static Dictionary<string, string> ForLaunch(ProjectDtoModel project, EngineDtoModel engine, string enginePath) {
             var env = new Dictionary<string, string>();
-            if (string.IsNullOrEmpty(project?.Path))
+            if (!string.IsNullOrEmpty(project?.Path)) {
+                env["VProject"] = project.Path;
+
+                if (engine?.Appid == SfmAppId && !string.IsNullOrEmpty(enginePath)) {
+                    env["VMod"] = new DirectoryInfo(project.Path).Name;
+                    env["VContent"] = Path.Combine(enginePath, "content");
+                    env["VGame"] = Path.Combine(enginePath, "game");
+                    env["VTools"] = Path.Combine(enginePath, "game", "sdktools");
+                }
                 return env;
-
-            env["VProject"] = project.Path;
-
-            if (engine?.Appid == SfmAppId && !string.IsNullOrEmpty(enginePath)) {
-                env["VMod"] = new DirectoryInfo(project.Path).Name;
-                env["VContent"] = Path.Combine(enginePath, "content");
-                env["VGame"] = Path.Combine(enginePath, "game");
-                env["VTools"] = Path.Combine(enginePath, "game", "sdktools");
             }
+
+            // no project: point VProject at the engine's game folder (bundle mode)
+            if (engine?.GameDir != null && !string.IsNullOrEmpty(enginePath))
+                env["VProject"] = Path.Combine(enginePath, engine.GameDir);
             return env;
         }
 

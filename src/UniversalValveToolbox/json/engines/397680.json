@@ -2,6 +2,7 @@
   "appid": 397680,
   "name": "FIREFIGHT RELOADED: SDK",
   "bin": "fr.exe",
+  "gameDir": "firefightreloaded",
   "tools": [
     {
       "args": "",
@@ -34,4 +35,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

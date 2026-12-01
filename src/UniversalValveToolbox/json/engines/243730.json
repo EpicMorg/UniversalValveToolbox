@@ -2,6 +2,7 @@
   "appid": 243730,
   "name": "Source SDK Base 2013 (SP) Singleplayer",
   "bin": "hl2.exe",
+  "gameDir": "sourcetest",
   "tools": [
     {
       "args": "",
@@ -34,4 +35,4 @@
       "name": "Engine Tools"
     }
   ]
-}
+}

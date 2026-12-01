@@ -2,6 +2,7 @@
   "appid": 3043220,
   "name": "Portal: Lost in Aperture: SDK",
   "bin": "hl2.exe",
+  "gameDir": "lostinaperture",
   "tools": [
     {
       "args": "",
@@ -39,4 +40,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

@@ -2,6 +2,7 @@
   "appid": 362890,
   "name": "Black Mesa: SDK",
   "bin": "bms.exe",
+  "gameDir": "bms",
   "tools": [
     {
       "args": "",
@@ -34,4 +35,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

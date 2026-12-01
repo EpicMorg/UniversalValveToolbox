@@ -2,6 +2,7 @@
   "appid": 447820,
   "name": "Day of Infamy: SDK",
   "bin": "dayofinfamy.exe",
+  "gameDir": "doi",
   "tools": [
     {
       "args": "",
@@ -34,4 +35,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

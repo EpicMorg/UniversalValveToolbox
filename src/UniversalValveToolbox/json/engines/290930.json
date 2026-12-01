@@ -2,6 +2,7 @@
   "appid": 290930,
   "name": "Half-Life 2 Update: SDK",
   "bin": "hl2.exe",
+  "gameDir": "hl2",
   "tools": [
     {
       "args": "-tools -steam -game hl2",
@@ -14,4 +15,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

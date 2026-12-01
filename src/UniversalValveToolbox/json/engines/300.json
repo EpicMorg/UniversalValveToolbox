@@ -2,6 +2,7 @@
   "appid": 300,
   "name": "Day of Defeat Source: SDK",
   "bin": "dod_win64.exe",
+  "gameDir": "dod",
   "altBins": [
     "hl2.exe"
   ],
@@ -72,4 +73,4 @@
       "name": "Run Game (32-bit)"
     }
   ]
-}
+}

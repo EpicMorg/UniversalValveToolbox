@@ -2,6 +2,7 @@
   "appid": 243750,
   "name": "Source SDK Base 2013 (MP) Multiplayer",
   "bin": "hl2.exe",
+  "gameDir": "sourcetest",
   "tools": [
     {
       "args": "",
@@ -59,4 +60,4 @@
       "name": "Engine Tools"
     }
   ]
-}
+}

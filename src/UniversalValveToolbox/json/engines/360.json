@@ -2,6 +2,7 @@
   "appid": 360,
   "name": "Half-Life Deathmatch Source: SDK",
   "bin": "hl1mp_win64.exe",
+  "gameDir": "hl1mp",
   "altBins": [
     "hl2.exe"
   ],
@@ -72,4 +73,4 @@
       "name": "Run Game (32-bit)"
     }
   ]
-}
+}

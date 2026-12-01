@@ -2,6 +2,7 @@
   "appid": 601360,
   "name": "Portal: Revolution: SDK",
   "bin": "bin\\win64\\revolution.exe",
+  "gameDir": "revolution",
   "tools": [
     {
       "args": "",
@@ -29,4 +30,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

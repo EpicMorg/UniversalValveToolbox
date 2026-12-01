@@ -2,6 +2,7 @@
   "appid": 1636310,
   "name": "Portal: Forbidden Testing Tracks: SDK",
   "bin": "portal2.exe",
+  "gameDir": "pft",
   "tools": [
     {
       "args": "",
@@ -44,4 +45,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

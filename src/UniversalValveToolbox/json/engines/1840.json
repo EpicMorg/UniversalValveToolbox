@@ -2,6 +2,7 @@
   "appid": 1840,
   "name": "Source Filmmaker",
   "bin": "game\\sfm.exe",
+  "gameDir": "game",
   "tools": [
     {
       "args": "-steam",
@@ -34,4 +35,4 @@
       "name": "Run SFM"
     }
   ]
-}
+}
