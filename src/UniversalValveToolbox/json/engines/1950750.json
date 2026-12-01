@@ -1,7 +1,7 @@
 {
   "appid": 1950750,
   "name": "Kayf-Life: Complete Edition",
-  "bin": "kl.exe",
+  "bin": "kayf-life.exe",
   "tools": [
     {
       "args": "",
@@ -35,8 +35,13 @@
     },
     {
       "args": "-tools -steam -game klall",
-      "bin": "kl.exe",
+      "bin": "kayf-life.exe",
       "name": "Engine Tools"
+    },
+    {
+      "args": "-tools -steam -game klall",
+      "bin": "kl.exe",
+      "name": "Engine Tools (kl.exe)"
     },
     {
       "args": "-tools -steam -game klall",
@@ -45,8 +50,13 @@
     },
     {
       "args": "-game klall -novid -condebug -condump +map testmap -shaderedit",
-      "bin": "kl.exe",
+      "bin": "kayf-life.exe",
       "name": "Shader Editor"
+    },
+    {
+      "args": "-game klall -novid -condebug -condump +map testmap -shaderedit",
+      "bin": "kl.exe",
+      "name": "Shader Editor (kl.exe)"
     },
     {
       "args": "-game klall -novid -condebug -condump +map testmap -shaderedit",
@@ -55,8 +65,13 @@
     },
     {
       "args": "-steam -game klall",
-      "bin": "kl.exe",
+      "bin": "kayf-life.exe",
       "name": "Run Game"
+    },
+    {
+      "args": "-steam -game klall",
+      "bin": "kl.exe",
+      "name": "Run Game (kl.exe)"
     },
     {
       "args": "-steam -game klall",
@@ -65,6 +80,7 @@
     }
   ],
   "altBins": [
+    "kl.exe",
     "KAYF-LIFE.exe"
   ]
 }
