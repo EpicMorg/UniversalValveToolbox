@@ -2,6 +2,7 @@
   "appid": 570,
   "name": "Dota 2: SDK",
   "bin": "",
+  "gameDir": "dota",
   "tools": [
     {
       "args": "-steam -game dota",
@@ -34,4 +35,4 @@
       "name": "Run Game (x32)"
     }
   ]
-}
+}

@@ -2,6 +2,7 @@
   "appid": 2477290,
   "name": "Half-Life 2 RTX: SDK",
   "bin": "hl2.exe",
+  "gameDir": "hl2rtx",
   "tools": [
     {
       "args": "",
@@ -39,4 +40,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

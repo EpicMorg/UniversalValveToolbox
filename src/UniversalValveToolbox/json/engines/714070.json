@@ -2,6 +2,7 @@
   "appid": 714070,
   "name": "Entropy : Zero: SDK",
   "bin": "Entropy Zero\\hl2.exe",
+  "gameDir": "EntropyZero",
   "tools": [
     {
       "args": "",
@@ -39,4 +40,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

@@ -2,6 +2,7 @@
   "appid": 630,
   "name": "Alien Swarm: SDK",
   "bin": "swarm.exe",
+  "gameDir": "swarm",
   "tools": [
     {
       "args": "-steam -game swarm",
@@ -44,4 +45,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

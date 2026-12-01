@@ -2,6 +2,7 @@
   "appid": 1950750,
   "name": "Kayf-Life: Complete Edition",
   "bin": "KAYF-LIFE.exe",
+  "gameDir": "klall",
   "tools": [
     {
       "args": "",
@@ -52,7 +53,7 @@
       "args": "-steam -game klall",
       "bin": "KAYF-LIFE.exe",
       "name": "Run Game"
-    },
+    }
   ],
   "altBins": [
     "kl.exe"

@@ -2,6 +2,7 @@
   "appid": 1117390,
   "name": "Snowdrop Escape: SDK",
   "bin": "hl2.exe",
+  "gameDir": "snowdrop_escape",
   "tools": [
     {
       "args": "",
@@ -34,4 +35,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

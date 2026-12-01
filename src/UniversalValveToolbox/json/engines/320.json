@@ -2,6 +2,7 @@
   "appid": 320,
   "name": "Half-Life 2 Deathmatch: SDK",
   "bin": "hl2mp_win64.exe",
+  "gameDir": "hl2mp",
   "altBins": [
     "hl2.exe"
   ],
@@ -82,4 +83,4 @@
       "name": "Run Game (32-bit)"
     }
   ]
-}
+}

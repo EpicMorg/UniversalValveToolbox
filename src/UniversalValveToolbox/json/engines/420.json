@@ -2,6 +2,7 @@
   "appid": 420,
   "name": "Half-Life 2 Episode Two: SDK",
   "bin": "hl2.exe",
+  "gameDir": "ep2",
   "tools": [
     {
       "args": "",
@@ -39,4 +40,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

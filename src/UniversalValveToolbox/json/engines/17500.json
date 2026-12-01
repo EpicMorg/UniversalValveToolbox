@@ -2,6 +2,7 @@
   "appid": 17500,
   "name": "Zombie Panic! Source: SDK",
   "bin": "zps.exe",
+  "gameDir": "zps",
   "tools": [
     {
       "args": "",
@@ -34,4 +35,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

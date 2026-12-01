@@ -2,6 +2,7 @@
   "appid": 563560,
   "name": "Alien Swarm: Reactive Drop - SDK",
   "bin": "reactivedrop.exe",
+  "gameDir": "reactivedrop",
   "tools": [
     {
       "args": "-steam -game reactivedrop",
@@ -49,4 +50,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

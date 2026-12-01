@@ -2,6 +2,7 @@
   "appid": 17570,
   "name": "Pirates, Vikings and Knights II: SDK",
   "bin": "sdkbase_pvkii\\pvkii_win64.exe",
+  "gameDir": "../pvkii",
   "tools": [
     {
       "args": "",
@@ -69,4 +70,4 @@
       "name": "Run Game (32-bit)"
     }
   ]
-}
+}

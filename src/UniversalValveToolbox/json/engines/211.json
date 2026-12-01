@@ -2,6 +2,7 @@
   "appid": 211,
   "name": "Source SDK 2006 2007 2009 (legacy)",
   "bin": "swarm.exe",
+  "gameDir": "launcher",
   "tools": [
     {
       "args": "-steam -game launcher",
@@ -9,4 +10,4 @@
       "name": "Authoring Tools Launcher"
     }
   ]
-}
+}

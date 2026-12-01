@@ -2,6 +2,7 @@
   "appid": 500,
   "name": "Left 4 Dead: SDK",
   "bin": "left4dead.exe",
+  "gameDir": "left4dead",
   "tools": [
     {
       "args": "-steam -game left4dead",
@@ -44,4 +45,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

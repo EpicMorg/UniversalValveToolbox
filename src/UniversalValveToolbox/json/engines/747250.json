@@ -2,6 +2,7 @@
   "appid": 747250,
   "name": "Half-Life 2: Year Long Alarm: SDK",
   "bin": "hl2.exe",
+  "gameDir": "yearlongalarm",
   "tools": [
     {
       "args": "",
@@ -39,4 +40,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

@@ -2,6 +2,7 @@
   "appid": 220,
   "name": "Half-Life 2: SDK",
   "bin": "hl2.exe",
+  "gameDir": "hl2_complete",
   "tools": [
     {
       "args": "",
@@ -49,4 +50,4 @@
       "name": "Run Game (hl2 only)"
     }
   ]
-}
+}

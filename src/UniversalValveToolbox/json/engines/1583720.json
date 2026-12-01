@@ -2,6 +2,7 @@
   "appid": 1583720,
   "name": "Entropy : Zero 2: SDK",
   "bin": "hl2.exe",
+  "gameDir": "EntropyZero2",
   "tools": [
     {
       "args": "",
@@ -54,4 +55,4 @@
       "name": "Run Axon Pariah"
     }
   ]
-}
+}

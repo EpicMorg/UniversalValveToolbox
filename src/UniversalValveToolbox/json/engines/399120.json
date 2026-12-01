@@ -2,6 +2,7 @@
   "appid": 399120,
   "name": "Prospekt: SDK",
   "bin": "hl2.exe",
+  "gameDir": "prospekt",
   "tools": [
     {
       "args": "",
@@ -34,4 +35,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

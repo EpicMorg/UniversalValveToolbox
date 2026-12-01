@@ -2,6 +2,7 @@
   "appid": 730,
   "name": "Counter-Strike 2: SDK (ex. Counter-Strike: Global Offensive)",
   "bin": "",
+  "gameDir": "csgo",
   "tools": [
     {
       "args": "-steam -retail -game csgo",
@@ -34,4 +35,4 @@
       "name": "Run Counter-Strike 2 (x64)"
     }
   ]
-}
+}

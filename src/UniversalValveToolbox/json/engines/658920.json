@@ -2,6 +2,7 @@
   "appid": 658920,
   "name": "Half-Life 2: VR Mod: SDK",
   "bin": "hl2vr.exe",
+  "gameDir": "hlvr",
   "tools": [
     {
       "args": "",
@@ -34,4 +35,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

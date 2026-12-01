@@ -2,6 +2,7 @@
   "appid": 17710,
   "name": "Nuclear Dawn: SDK",
   "bin": "nucleardawn.exe",
+  "gameDir": "nucleardawn",
   "tools": [
     {
       "args": "",
@@ -34,4 +35,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

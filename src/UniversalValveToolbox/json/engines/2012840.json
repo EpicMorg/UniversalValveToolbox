@@ -2,6 +2,7 @@
   "appid": 2012840,
   "name": "Portal with RTX: SDK",
   "bin": "hl2.exe",
+  "gameDir": "portal_rtx",
   "tools": [
     {
       "args": "",
@@ -39,4 +40,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

@@ -2,6 +2,7 @@
   "appid": 224260,
   "name": "No More Room in Hell: SDK",
   "bin": "nmrih.exe",
+  "gameDir": "nmrih",
   "tools": [
     {
       "args": "",
@@ -34,4 +35,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

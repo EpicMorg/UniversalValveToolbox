@@ -2,6 +2,7 @@
   "appid": 410,
   "name": "Portal: First Slice (Demo) SDK",
   "bin": "hl2.exe",
+  "gameDir": "portal",
   "tools": [
     {
       "args": "",
@@ -34,4 +35,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

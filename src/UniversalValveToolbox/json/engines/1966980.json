@@ -2,6 +2,7 @@
   "appid": 1966980,
   "name": "Bestiarium Project",
   "bin": "bst.exe",
+  "gameDir": "bst",
   "tools": [
     {
       "args": "",
@@ -28,7 +29,7 @@
       "bin": "bin\\qc_eyes.exe",
       "name": "QC Eyes"
     },
-	{
+    {
       "args": "",
       "bin": "sdktools\\SourceSDK.ENV.Editor\\SourceSDK.ENV.Editor.exe",
       "name": "SourceSDK ENV Editor"
@@ -49,4 +50,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

@@ -2,6 +2,7 @@
   "appid": 4465480,
   "name": "Counter-Strike: Global Offensive (Legacy): SDK",
   "bin": "csgo.exe",
+  "gameDir": "csgo",
   "tools": [
     {
       "args": "",
@@ -39,4 +40,4 @@
       "name": "Run Game"
     }
   ]
-}
+}

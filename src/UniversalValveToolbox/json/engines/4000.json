@@ -2,6 +2,7 @@
   "appid": 4000,
   "name": "Garry's Mod: SDK",
   "bin": "gmod_win64.exe",
+  "gameDir": "garrysmod",
   "altBins": [
     "hl2.exe"
   ],
@@ -72,4 +73,4 @@
       "name": "Run Game (32-bit)"
     }
   ]
-}
+}

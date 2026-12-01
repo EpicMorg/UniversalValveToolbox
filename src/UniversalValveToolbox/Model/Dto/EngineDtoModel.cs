@@ -9,6 +9,7 @@ namespace UniversalValveToolbox.Model.Dto {
         private string name;
         private string bin;
         private string[] altBins;
+        private string gameDir;
         private ToolDtoModel[] tools;
 
         public int Appid {
@@ -33,6 +34,16 @@ namespace UniversalValveToolbox.Model.Dto {
         public string[] AltBins {
             get => altBins;
             set => UpdateField(value, ref altBins);
+        }
+
+        /// <summary>
+        /// The game folder (the one with gameinfo.txt, the value of the tools' -game), relative to the engine root.
+        /// Optional; without a selected project the launcher points VProject at &lt;engine&gt;\&lt;GameDir&gt; so the
+        /// SDK tools find the game (bundle mode).
+        /// </summary>
+        public string GameDir {
+            get => gameDir;
+            set => UpdateField(value, ref gameDir);
         }
 
         public ToolDtoModel[] Tools {
