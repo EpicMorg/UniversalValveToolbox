@@ -24,6 +24,7 @@ If `settings.json` cannot be read (e.g. a typo), UVT says so, runs with defaults
 ```json
 {
   "Language": "en-US",
+  "Theme": "GoldSrc",
   "ToolboxMod": "retail",
   "ToolsAppId": 480,
   "BundleAppID": 480,
@@ -37,6 +38,9 @@ If `settings.json` cannot be read (e.g. a typo), UVT says so, runs with defaults
 - `ToolsAppId` — the Steam app id UVT runs as. Steam shows this app as running while UVT is open. `480` (Spacewar) is
   Valve's test app; if you ship UVT with your game or SDK, put the app id of your SDK/tools app here.
 - `ToolboxMod` — one of the modes below.
+- `Theme` — VGUI color scheme of the launcher and the bundled tools: `GoldSrc` (default), `Steam`, `Bloodlines`,
+  `CsmTheme`, `CsmBlack`, or the path of a VGUI scheme `.res` file (TrackerScheme / SourceScheme format; a relative
+  path is relative to the launcher folder). Also chosen in *Settings*.
 
 ## Modes
 ### retail (default)

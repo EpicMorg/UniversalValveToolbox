@@ -1,15 +1,18 @@
 <#
 .SYNOPSIS
   Builds the release zips for x64 and x86:
-    UniversalValveToolbox-<version>-<platform>.zip  - the bundle: launcher + tools\<Name>\ (the launcher's build output)
+    UniversalValveToolbox-<version>-<platform>.zip  - the bundle: launcher + tools\<Name>\
     <Tool>-<version>-<platform>.zip                  - every bundled tool on its own (e.g. for its Chocolatey package)
+  Every app is published as NativeAOT (-p:PublishAot=true): a native exe plus the few native libraries Avalonia needs
+  (SkiaSharp, HarfBuzzSharp, ANGLE), no .NET runtime to install. NativeAOT needs a 64-bit .NET SDK and the
+  Visual Studio C++ build tools (the GitHub windows runners have both).
   The tool list comes from the <BundledTool> items of UniversalValveToolbox.csproj (one place for build, bundle and zips).
   With -FetchExternal the latest releases of the tools in build\external-tools.json (other repos, e.g. Hammer-MCP)
   are downloaded with gh and put into the bundle as tools\<Name>\ (only for platforms that have an asset).
 
 .EXAMPLE
   pwsh build/package.ps1                  # Release, x64 + x86, into dist\
-  pwsh build/package.ps1 -Platforms x64 -NoBuild
+  pwsh build/package.ps1 -Platforms x64 -NoBuild   # reuse dist\publish from a previous run
   pwsh build/package.ps1 -FetchExternal   # + latest Hammer-MCP etc. (needs gh, GH_TOKEN on CI)
 #>
 param(
@@ -38,8 +41,15 @@ $tools = ([xml](Get-Content $launcherProject -Raw)).Project.ItemGroup.BundledToo
 }
 if (-not $tools) { throw "No <BundledTool> items in $launcherProject" }
 
-function Get-Output($project, $platform) {
-    return Join-Path (Split-Path $project) "bin\$platform\$Configuration"
+# NativeAOT publish of one app into dist\publish\<AssemblyName>-<platform>; returns that folder.
+function Publish-App($project, $platform) {
+    $dir = Join-Path $publishRoot "$([IO.Path]::GetFileNameWithoutExtension($project))-$platform"
+    if ($NoBuild -and (Test-Path $dir)) { return $dir }
+    Write-Host "Publishing $([IO.Path]::GetFileName($project)) $Configuration $platform (NativeAOT)"
+    & dotnet publish $project -c $Configuration -r "win-$platform" -p:Platform=$platform -p:PublishAot=true `
+        --self-contained -o $dir -v:minimal -nologo
+    if ($LASTEXITCODE -ne 0) { throw "publish failed: $project ($platform)" }
+    return $dir
 }
 
 # Copies a build output without debug files and without user data created by test runs.
@@ -92,23 +102,21 @@ New-Item -ItemType Directory -Force $OutDir | Out-Null
 $OutDir = Resolve-Path $OutDir
 $stage = Join-Path $OutDir 'stage'
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+$publishRoot = Join-Path $OutDir 'publish'
+if (-not $NoBuild -and (Test-Path $publishRoot)) { Remove-Item $publishRoot -Recurse -Force }
 
 $uvtVersion = Get-Version $launcherProject
 Write-Host "UVT $uvtVersion; bundled: $(($tools | ForEach-Object { "$($_.Name) $($_.Version)" }) -join ', ')"
 foreach ($platform in $Platforms) {
-    if (-not $NoBuild) {
-        Write-Host "Building $Configuration $platform"
-        & dotnet build (Join-Path $src 'UniversalValveToolbox.sln') -c $Configuration -p:Platform=$platform -v:minimal -nologo
-        if ($LASTEXITCODE -ne 0) { throw "build failed ($platform)" }
-    }
+    $launcherOut = Publish-App $launcherProject $platform
+    $toolOut = @{}
+    foreach ($tool in $tools) { $toolOut[$tool.Name] = Publish-App $tool.Project $platform }
     Write-Host "Packaging $platform"
 
-    # bundle = the launcher's output, which already has tools\<Name>\ (CopyBundledTools target)
+    # bundle = launcher in the root, every bundled tool in tools\<Name>\ (where its addon entry points)
     $bundle = Join-Path $stage "UniversalValveToolbox-$uvtVersion-$platform"
-    Copy-Output (Get-Output $launcherProject $platform) $bundle
-    foreach ($tool in $tools) {
-        if (-not (Test-Path (Join-Path $bundle "tools\$($tool.Name)"))) { throw "bundle has no tools\$($tool.Name)" }
-    }
+    Copy-Output $launcherOut $bundle
+    foreach ($tool in $tools) { Copy-Output $toolOut[$tool.Name] (Join-Path $bundle "tools\$($tool.Name)") }
     foreach ($tool in $externalTools) { Add-ExternalTool $tool $platform $bundle }
     Add-Docs $bundle
     New-Zip $bundle (Join-Path $OutDir "UniversalValveToolbox-$uvtVersion-$platform.zip")
@@ -116,7 +124,7 @@ foreach ($platform in $Platforms) {
     # standalone zip per tool
     foreach ($tool in $tools) {
         $dir = Join-Path $stage "$($tool.Name)-$($tool.Version)-$platform"
-        Copy-Output (Get-Output $tool.Project $platform) $dir
+        Copy-Output $toolOut[$tool.Name] $dir
         Add-Docs $dir
         New-Zip $dir (Join-Path $OutDir "$($tool.Name)-$($tool.Version)-$platform.zip")
     }

@@ -21,5 +21,12 @@
     <!-- plain "1.2.0" in the informational version (SDK 8+ appends "+<commit>"; the tools parse/show it) -->
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Company>EpicMorg</Company>
+    <!--
+      Releases are NativeAOT (build\package.ps1 publishes with -p:PublishAot=true): one native exe per app,
+      no .NET runtime to install. The analyzers report trimming/AOT problems in every normal build.
+    -->
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
+    <EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
   </PropertyGroup>
 </Project>

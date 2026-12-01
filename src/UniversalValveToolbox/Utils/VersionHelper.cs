@@ -18,7 +18,8 @@ namespace UniversalValveToolbox.Utils {
                         return titleAttribute.Title;
                     }
                 }
-                return System.IO.Path.GetFileNameWithoutExtension(Assembly.GetExecutingAssembly().Location);
+                // Assembly.Location is empty in a NativeAOT / single-file build
+                return System.IO.Path.GetFileNameWithoutExtension(Environment.ProcessPath ?? "UniversalValveToolbox");
             }
         }
 

@@ -13,23 +13,24 @@
 ## 2.0.0.0
 #### Whats new
 * `Steam` ready release!1!11! 
-* Moved to `.NET 10` (`net10.0-windows`, SDK-style project), two builds: `x64` and `x86`; needs the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) of the same bitness; builds with `dotnet build` or Visual Studio 2026
+* New look: the launcher and the bundled tools moved from WinForms to [Avalonia](https://avaloniaui.net/) with the Valve VGUI theme [EpicMorg.VGUI.Avalonia](https://github.com/EpicMorg/EpicMorg.VGUI.Avalonia) (GoldSrc / Steam-era look, VGUI window frame and message boxes); the color scheme is chosen in *Settings* (`Theme` in `settings.json`: `GoldSrc`, `Steam`, `Bloodlines`, `CsmTheme`, `CsmBlack` or the path of a VGUI scheme `.res` file) and is used by the bundled tools too
+* Moved to `.NET 10` (`net10.0-windows`, SDK-style project), two builds: `x64` and `x86`; releases are NativeAOT, so no .NET runtime has to be installed; builds with `dotnet build` or Visual Studio 2026
 * Links, `steam://` and tools are opened through the shell as before (`.NET` no longer does it by default); the app no longer opens the main window after the user declined to start Steam
-* CI: `actions/checkout@v4` + `actions/setup-dotnet@v4`, no `ACTIONS_ALLOW_UNSECURE_COMMANDS`; fixed the build status badge
+* CI: `actions/checkout@v5` + `actions/setup-dotnet@v5`, no `ACTIONS_ALLOW_UNSECURE_COMMANDS`; fixed the build status badge
 * Fixed naming of [supported engines](SUPPORTED.md), also all filesn in `engine` folder were renamed! Please empty this folder before manual update to avoid errors.
 * Replaced `Counter-Strike: Global Offensive` to `Counter-Strike 2` engine, due of deprecation of `csgo` by `Valve`.
 * Own thin wrapper over the native Steam API (flat API of `steam_api.dll` / `steam_api64.dll`) instead of @Facepunch [Steamworks](https://github.com/Facepunch/Facepunch.Steamworks); `steam_api` updated to Steamworks SDK `1.65`
 * The launcher runs as `ToolsAppId` (default `480`): put your own app id there when you bundle it with your game/SDK, and Steam shows it as running
 * If Steam is not running, the launcher starts it and waits until it is logged in; no crash when the `steam` process is missing; install folders are cached
-* Own two-way WinForms binding helper instead of the `kasthack.binding.wf` package (it only targets .NET Framework); About shows the .NET runtime and bitness
+* `System.Text.Json` (source-generated, no reflection) instead of `Newtonsoft.Json`; existing `json` files are read as before (case-insensitive names, `//` comments); tool and addon icons are read from the exe resources; About shows the Steam API, .NET runtime, bitness and UI library versions
 * `VProject` (and `VMod`/`VContent`/`VGame`/`VTools` for Source Filmmaker only) are passed to the launched tool; the user environment is updated only when a value changes (it was rewritten on start and on every click, which was slow and broadcast to all windows); tools start in the game folder
 * Tools no longer get `-game ""` when no project is selected
 * Saving addons/projects keeps other files and subfolders (`json\addons\template` was deleted) and no longer merges items with the same name into one file
 * A broken `settings.json` is reported and left as is (it was silently replaced by defaults)
 * Faster main window: one refresh pass instead of two or three, settings read once, tool icons extracted once; projects with the same name in different engines no longer get mixed up
-* Bundled tools: [SourceSDK.ENV.Editor](src/Tools/SourceSDK.ENV.Editor) and [Retime Phoneme Util GUI](src/Tools/RetimePhonemeUtil) moved into this repository (history kept), built on `.NET 10` x64/x86 with the launcher; the release has the UVT bundle (`tools\<Name>\`) and a standalone zip of every tool
+* Bundled tools: [SourceSDK.ENV.Editor](src/Tools/SourceSDK.ENV.Editor) `1.2.0` and [Retime Phoneme Util GUI](src/Tools/RetimePhonemeUtil) `1.3.0` moved into this repository (history kept), built on `.NET 10` x64/x86 with the launcher; the release has the UVT bundle (`tools\<Name>\`) and a standalone zip of every tool
 * Addons: a path relative to the launcher folder (`tools\...`) and environment variables (`%ProgramFiles%`) work; addons without engines are shown for every engine; addons whose exe is missing are hidden (like tools)
-* `build/package.ps1` builds the release zips; pushing a `v*` tag creates a draft GitHub release with them; [third-party notices](THIRD-PARTY-NOTICES.md)
+* `build/package.ps1` builds the release zips (NativeAOT); pushing a `v*` tag creates a draft GitHub release with them; [third-party notices](THIRD-PARTY-NOTICES.md)
 * Bundled tools have their own group in the launcher (`Bundled tools`, addon category `catBundled`) and are built together with it into `tools\<Name>\` of its output folder (also when started from Visual Studio); the list lives in `<BundledTool>` of the launcher project and drives the bundle and the standalone zips
 * The category chosen in the addon editor is saved now (it was never written to the addon)
 * Added new translations:

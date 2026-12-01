@@ -15,17 +15,17 @@ jobs:
 
     steps:
     - name: Checkout Code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
       with:
         fetch-depth: 0
         lfs: true
 
     - name: Setup .NET
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v5
       with:
         dotnet-version: 10.0.x
 
-    - name: Build and package (x64 + x86, with the latest Hammer-MCP)
+    - name: Build and package (x64 + x86, NativeAOT, with the latest Hammer-MCP)
       shell: pwsh
       env:
         GH_TOKEN: ${{ github.token }}

@@ -21,5 +21,8 @@ The tool ships MinGW-w64 runtime libraries next to it: `libgcc_s_seh-1.dll` / `l
 (MinGW-w64 winpthreads, MIT/BSD-style licence).
 
 ## NuGet packages
-- [Newtonsoft.Json](https://www.newtonsoft.com/json) — MIT (launcher)
-- [DarkUI.CE](https://github.com/MuzzleInteractive/DarkUI.CE) — MIT, fork of DarkUI by Robin Perris (SourceSDK.ENV.Editor)
+- [Avalonia](https://github.com/AvaloniaUI/Avalonia) — MIT (launcher and bundled tools); ships native
+  [SkiaSharp](https://github.com/mono/SkiaSharp) (MIT), [HarfBuzzSharp](https://github.com/mono/SkiaSharp) (MIT) and
+  [ANGLE](https://chromium.googlesource.com/angle/angle) (`av_libglesv2.dll`, BSD 3-Clause) libraries
+- [EpicMorg.VGUI.Avalonia](https://github.com/EpicMorg/EpicMorg.VGUI.Avalonia) — MIT, VGUI theme; its bundled scheme
+  files are listed in its own THIRD-PARTY-NOTICES.md
