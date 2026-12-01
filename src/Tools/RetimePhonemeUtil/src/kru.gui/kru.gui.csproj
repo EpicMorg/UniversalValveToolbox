@@ -16,7 +16,7 @@
     <RepositoryUrl>https://github.com/EpicMorg/UniversalValveToolbox</RepositoryUrl>
     <OutputType>WinExe</OutputType>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
-    <AvaloniaVersion>12.2.0</AvaloniaVersion>
+    <AvaloniaVersion>12.2.1</AvaloniaVersion>
   </PropertyGroup>
 
   <ItemGroup>

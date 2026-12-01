@@ -20,7 +20,7 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <!-- JSON uses a source-generated context (Utils\UvtJsonContext.cs), not reflection -->
     <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
-    <AvaloniaVersion>12.2.0</AvaloniaVersion>
+    <AvaloniaVersion>12.2.1</AvaloniaVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -50,8 +50,7 @@
   <ItemGroup>
     <BundledTool Include="SourceSDK.ENV.Editor" ProjectPath="..\Tools\SourceSDK.ENV.Editor\src\SourceSDK.ENV.Editor.csproj" />
     <BundledTool Include="RetimePhonemeUtil" ProjectPath="..\Tools\RetimePhonemeUtil\src\kru.gui\kru.gui.csproj" />
-    <ProjectReference Include="@(BundledTool->'%(ProjectPath)')" ReferenceOutputAssembly="false" Private="false"
-                      SetPlatform="Platform=$(Platform)" SetConfiguration="Configuration=$(Configuration)" />
+    <ProjectReference Include="@(BundledTool->'%(ProjectPath)')" ReferenceOutputAssembly="false" Private="false" SetPlatform="Platform=$(Platform)" SetConfiguration="Configuration=$(Configuration)" />
   </ItemGroup>
 
   <Target Name="CopyBundledTools" AfterTargets="Build" Outputs="%(BundledTool.Identity)">
