@@ -35,7 +35,7 @@
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
     <PackageReference Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
-    <PackageReference Include="EpicMorg.VGUI.Avalonia" Version="0.2.0" />
+    <PackageReference Include="EpicMorg.VGUI.Avalonia" Version="0.2.1" />
   </ItemGroup>
 
   <ItemGroup>

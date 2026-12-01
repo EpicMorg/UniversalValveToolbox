@@ -1,0 +1,9 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vgui="using:EpicMorg.VGUI.Avalonia"
+             x:Class="SourceSDK.ENV.Editor.App"
+             RequestedThemeVariant="Dark">
+    <Application.Styles>
+        <vgui:VguiTheme />
+    </Application.Styles>
+</Application>

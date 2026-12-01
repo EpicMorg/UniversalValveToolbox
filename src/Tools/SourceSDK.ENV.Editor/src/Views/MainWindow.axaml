@@ -1,0 +1,74 @@
+<vgui:VguiWindow xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:vgui="using:EpicMorg.VGUI.Avalonia.Controls"
+                 xmlns:local="using:SourceSDK.ENV.Editor.Views"
+                 x:Class="SourceSDK.ENV.Editor.Views.MainWindow"
+                 Width="660" Height="610" MinWidth="460" MinHeight="420"
+                 Icon="/crowbar.ico">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top" Margin="0,0,0,6">
+            <MenuItem Header="_File">
+                <MenuItem x:Name="RefreshItem" Header="_Refresh">
+                    <MenuItem.Icon>
+                        <Image Source="/Assets/refresh16.png" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="ResetAllItem" Header="Reset _all">
+                    <MenuItem.Icon>
+                        <Image Source="/Assets/power-on.png" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <Separator />
+                <MenuItem x:Name="ExitItem" Header="E_xit">
+                    <MenuItem.Icon>
+                        <Image Source="/Assets/arrows.png" />
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="_Help">
+                <MenuItem x:Name="AboutItem" Header="_About">
+                    <MenuItem.Icon>
+                        <Image Source="/Assets/about.png" />
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+        </Menu>
+
+        <vgui:StatusBar DockPanel.Dock="Bottom" Margin="0,6,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+                <Image Source="/Assets/done.png" Width="16" Height="16" />
+                <HyperlinkButton Content="Part of Universal Valve Toolbox"
+                                 NavigateUri="https://github.com/EpicMorg/UniversalValveToolbox/releases"
+                                 ToolTip.Tip="Click to open the releases page" />
+            </StackPanel>
+        </vgui:StatusBar>
+
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl x:Name="Variables">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="local:EnvVariable">
+                        <vgui:GroupBox Header="{Binding Caption}" Margin="0,0,0,6">
+                            <Grid ColumnDefinitions="Auto,6,*,6,Auto" RowDefinitions="Auto,6,Auto">
+                                <Image Source="{Binding StatusIcon}" Width="16" Height="16" VerticalAlignment="Center" />
+                                <TextBox Grid.Column="2" Text="{Binding Value}" />
+                                <Button Grid.Column="4" MinWidth="76" Click="OnBrowse" IsVisible="{Binding CanBrowse}"
+                                        ToolTip.Tip="Browse">
+                                    <Image Source="/Assets/browse.png" Width="16" Height="16" />
+                                </Button>
+                                <StackPanel Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="3" Orientation="Horizontal"
+                                            Spacing="6" HorizontalAlignment="Right">
+                                    <Button MinWidth="76" Click="OnReset" ToolTip.Tip="Reset">
+                                        <Image Source="/Assets/reset.png" Width="16" Height="16" />
+                                    </Button>
+                                    <Button MinWidth="76" Click="OnApply" ToolTip.Tip="Apply">
+                                        <Image Source="/Assets/apply.png" Width="16" Height="16" />
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                        </vgui:GroupBox>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</vgui:VguiWindow>

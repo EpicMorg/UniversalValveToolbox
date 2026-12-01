@@ -1,0 +1,30 @@
+<vgui:VguiWindow xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:vgui="using:EpicMorg.VGUI.Avalonia.Controls"
+                 x:Class="SourceSDK.ENV.Editor.Views.AboutWindow"
+                 Width="400" SizeToContent="Height" CanResize="False"
+                 ShowMinimizeButton="False" ShowMaximizeButton="False"
+                 WindowStartupLocation="CenterOwner"
+                 Icon="/crowbar.ico">
+    <StackPanel Margin="4,4,4,2" Spacing="8">
+        <DockPanel>
+            <Image DockPanel.Dock="Left" Source="/Assets/crowbar.64.png" Width="64" Height="64"
+                   VerticalAlignment="Top" Margin="0,0,12,0" />
+            <StackPanel Spacing="2" VerticalAlignment="Center">
+                <TextBlock x:Name="ProductText" FontWeight="Bold" />
+                <TextBlock x:Name="CopyrightText" />
+                <HyperlinkButton Content="Part of Universal Valve Toolbox"
+                                 NavigateUri="https://github.com/EpicMorg/UniversalValveToolbox" />
+            </StackPanel>
+        </DockPanel>
+
+        <vgui:GroupBox Header="Libraries:">
+            <StackPanel x:Name="LibrariesPanel" Spacing="2" />
+        </vgui:GroupBox>
+
+        <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
+            <Button x:Name="DonateButton" Content="Donate" />
+            <Button x:Name="OkButton" Content="OK" IsDefault="True" IsCancel="True" />
+        </StackPanel>
+    </StackPanel>
+</vgui:VguiWindow>

@@ -1,0 +1,42 @@
+<vgui:VguiWindow xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:vgui="using:EpicMorg.VGUI.Avalonia.Controls"
+                 x:Class="kru.gui.Views.MainWindow"
+                 Width="440" SizeToContent="Height" MinWidth="380"
+                 ShowMaximizeButton="False"
+                 Icon="/favicon.ico">
+    <StackPanel Margin="2" Spacing="6">
+        <vgui:GroupBox Header="Input folder:">
+            <Grid ColumnDefinitions="*,6,Auto">
+                <TextBox x:Name="InputBox" />
+                <Button Grid.Column="2" x:Name="BrowseInputButton" Content="Browse" />
+            </Grid>
+        </vgui:GroupBox>
+
+        <vgui:GroupBox Header="Output folder:">
+            <Grid ColumnDefinitions="*,6,Auto">
+                <TextBox x:Name="OutputBox" />
+                <Button Grid.Column="2" x:Name="BrowseOutputButton" Content="Browse" />
+            </Grid>
+        </vgui:GroupBox>
+
+        <vgui:GroupBox Header="Output folder for clean files (Optional):">
+            <StackPanel Spacing="6">
+                <Grid ColumnDefinitions="*,6,Auto">
+                    <TextBox x:Name="OutputCleanBox" IsEnabled="False" />
+                    <Button Grid.Column="2" x:Name="BrowseOutputCleanButton" Content="Browse" IsEnabled="False" />
+                </Grid>
+                <CheckBox x:Name="CleanCheck" Content="Save Clean copy" />
+            </StackPanel>
+        </vgui:GroupBox>
+
+        <DockPanel Margin="0,2,0,0">
+            <Button x:Name="AboutButton" Content="About" DockPanel.Dock="Left" />
+            <CheckBox x:Name="SaveLogsCheck" Content="Save logs" IsChecked="True" DockPanel.Dock="Left" Margin="10,0,0,0" />
+            <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
+                <Button x:Name="SaveButton" Content="Save batch" IsEnabled="False" />
+                <Button x:Name="StartButton" Content="Start" IsEnabled="False" IsDefault="True" />
+            </StackPanel>
+        </DockPanel>
+    </StackPanel>
+</vgui:VguiWindow>

@@ -1,16 +1,18 @@
 namespace ConverterGui;
 
+using Avalonia;
+
 internal static class Program
 {
+    // Avalonia configuration, also used by the XAML previewer.
+    public static AppBuilder BuildAvaloniaApp() =>
+        AppBuilder.Configure<kru.gui.App>()
+            .UsePlatformDetect()
+            .LogToTrace();
+
     /// <summary>
     ///  The main entry point for the application.
     /// </summary>
     [STAThread]
-    private static void Main()
-    {
-        // To customize application configuration such as set high DPI settings or default font,
-        // see https://aka.ms/applicationconfiguration.
-        ApplicationConfiguration.Initialize();
-        Application.Run(new FrmMain());
-    }
+    private static void Main(string[] args) => BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
 }

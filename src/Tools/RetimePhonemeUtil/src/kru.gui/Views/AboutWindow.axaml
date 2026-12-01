@@ -1,0 +1,34 @@
+<vgui:VguiWindow xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:vgui="using:EpicMorg.VGUI.Avalonia.Controls"
+                 x:Class="kru.gui.Views.AboutWindow"
+                 Width="420" SizeToContent="Height" CanResize="False"
+                 ShowMinimizeButton="False" ShowMaximizeButton="False"
+                 WindowStartupLocation="CenterOwner"
+                 Icon="/favicon.ico">
+    <StackPanel Margin="4,4,4,2" Spacing="8">
+        <DockPanel>
+            <StackPanel DockPanel.Dock="Left" Spacing="2" Margin="0,0,12,0">
+                <Image Source="/Assets/favicon.64.png" Width="64" Height="64" />
+                <HyperlinkButton Content="Freepik" NavigateUri="https://www.freepik.com/" HorizontalAlignment="Center" />
+            </StackPanel>
+            <Button DockPanel.Dock="Right" x:Name="OkButton" Content="OK" IsDefault="True" IsCancel="True"
+                    VerticalAlignment="Top" />
+            <StackPanel Spacing="2">
+                <TextBlock x:Name="NameText" FontWeight="Bold" />
+                <TextBlock x:Name="VersionText" />
+                <TextBlock x:Name="CopyrightText" />
+                <HyperlinkButton Content="GitHub" NavigateUri="https://github.com/AntinomyCollective/Retime-Phoneme-Util-GUI" />
+            </StackPanel>
+        </DockPanel>
+
+        <Grid ColumnDefinitions="Auto,8,*" RowDefinitions="Auto,Auto" RowSpacing="2">
+            <Label Content="Original author:" />
+            <HyperlinkButton Grid.Column="2" Content="wowks"
+                             NavigateUri="https://forum.csmania.ru/memberlist.php?mode=viewprofile&amp;u=59383" />
+            <Label Grid.Row="1" Content="Original source:" />
+            <HyperlinkButton Grid.Row="1" Grid.Column="2" Content="https://forum.csmania.ru/viewtopic.php?t=43274"
+                             NavigateUri="https://forum.csmania.ru/viewtopic.php?t=43274" />
+        </Grid>
+    </StackPanel>
+</vgui:VguiWindow>

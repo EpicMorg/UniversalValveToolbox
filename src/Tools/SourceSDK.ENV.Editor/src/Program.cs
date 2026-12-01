@@ -1,3 +1,5 @@
+using Avalonia;
+
 namespace SourceSDK.ENV.Editor
 {
     internal static class Program
@@ -6,14 +8,12 @@ namespace SourceSDK.ENV.Editor
         ///  The main entry point for the application.
         /// </summary>
         [STAThread]
-        static void Main()
-        {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
-            Application.SetHighDpiMode(HighDpiMode.SystemAware);
-            Application.EnableVisualStyles();
-            ApplicationConfiguration.Initialize();
-            Application.Run(new UI.FormMain());
-        }
+        static void Main(string[] args) => BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+
+        // Avalonia configuration, also used by the XAML previewer.
+        public static AppBuilder BuildAvaloniaApp() =>
+            AppBuilder.Configure<App>()
+                .UsePlatformDetect()
+                .LogToTrace();
     }
 }
