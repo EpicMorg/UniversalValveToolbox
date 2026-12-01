@@ -2,6 +2,7 @@
                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                  xmlns:vgui="using:EpicMorg.VGUI.Avalonia.Controls"
                  x:Class="kru.gui.Views.MainWindow"
+                 WindowStartupLocation="CenterScreen"
                  Width="440" SizeToContent="Height" MinWidth="380"
                  ShowMaximizeButton="False"
                  Icon="/favicon.ico">

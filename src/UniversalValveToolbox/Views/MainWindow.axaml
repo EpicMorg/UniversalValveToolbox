@@ -4,6 +4,7 @@
                  xmlns:t="using:UniversalValveToolbox.Properties.translations"
                  xmlns:local="using:UniversalValveToolbox.Views"
                  x:Class="UniversalValveToolbox.Views.MainWindow"
+                 WindowStartupLocation="CenterScreen"
                  Width="560" Height="620" MinWidth="380" MinHeight="420"
                  Icon="/Assets/toolbox.ico">
     <DockPanel>

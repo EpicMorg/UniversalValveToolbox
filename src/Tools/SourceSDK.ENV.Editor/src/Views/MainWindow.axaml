@@ -3,6 +3,7 @@
                  xmlns:vgui="using:EpicMorg.VGUI.Avalonia.Controls"
                  xmlns:local="using:SourceSDK.ENV.Editor.Views"
                  x:Class="SourceSDK.ENV.Editor.Views.MainWindow"
+                 WindowStartupLocation="CenterScreen"
                  Width="660" Height="610" MinWidth="460" MinHeight="420"
                  Icon="/crowbar.ico">
     <DockPanel>
