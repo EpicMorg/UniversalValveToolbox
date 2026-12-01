@@ -1,0 +1,10 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vgui="using:EpicMorg.VGUI.Avalonia"
+             x:Class="UniversalValveToolbox.App"
+             RequestedThemeVariant="Dark">
+    <Application.Styles>
+        <!-- VGUI look; the scheme comes from settings.json "Theme" (App.ApplyTheme) -->
+        <vgui:VguiTheme />
+    </Application.Styles>
+</Application>

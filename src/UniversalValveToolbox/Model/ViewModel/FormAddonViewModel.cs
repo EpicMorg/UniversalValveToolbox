@@ -6,7 +6,6 @@ using System.Text;
 using System.Threading.Tasks;
 using UniversalValveToolbox.Base;
 using UniversalValveToolbox.Model.Dto;
-using static System.Windows.Forms.ListView;
 
 namespace UniversalValveToolbox.Model.ViewModel {
     class FormAddonViewModel: DtoModel {
@@ -62,10 +61,11 @@ namespace UniversalValveToolbox.Model.ViewModel {
 
         public AddonDtoModel SelectAddon {
             get {
-                if (addons == null || addons.Length == 0)
+                // the combo box briefly reports -1 while its items are replaced
+                if (addons == null || selectAddonIndex < 0 || selectAddonIndex >= addons.Length)
                     return null;
-                
-                return addons[selectAddonIndex]; 
+
+                return addons[selectAddonIndex];
             }
         }
 

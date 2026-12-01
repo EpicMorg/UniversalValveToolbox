@@ -1,19 +1,15 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Globalization;
 using System.IO;
-using System.Runtime.CompilerServices;
-using System.Windows.Forms;
-using Newtonsoft.Json;
 using UniversalValveToolbox.Model.Dto;
 using UniversalValveToolbox.Utils;
 
 namespace UniversalValveToolbox.Model.Provider {
     class DataProvider {
 
-        public static readonly string JsonRootPath = Path.Combine(Application.StartupPath, "json");
+        public static readonly string JsonRootPath = Path.Combine(AppContext.BaseDirectory, "json");
         public static readonly string SettingsPath = Path.Combine(JsonRootPath, "settings.json");
         public static readonly string EnginesPath = Path.Combine(JsonRootPath, "engines");
         public static readonly string ProjectsPath = Path.Combine(JsonRootPath, "projects");
@@ -21,21 +17,23 @@ namespace UniversalValveToolbox.Model.Provider {
 
         // settings.json exists but is broken: run with defaults, never write over the user's file
         private static bool settingsBroken;
-        private static bool settingsErrorShown;
+
+        /// <summary>
+        /// Why settings.json could not be read (it is then left untouched and defaults are used), or null.
+        /// The UI shows it once at start-up.
+        /// </summary>
+        public static string SettingsError { get; private set; }
 
         public SettingsDtoModel Settings {
             get {
                 validateJsonFolder();
 
                 // a fresh default object each time: callers modify what they get
-                var result = JsonFileUtil.ReadValue(SettingsPath, GenerateDefaultSettings(), out var error);
+                var result = JsonFileUtil.ReadValue(SettingsPath, GenerateDefaultSettings(), UvtJsonContext.Default.SettingsDtoModel, out var error);
                 settingsBroken = error != null;
-                if (settingsBroken && !settingsErrorShown) {
-                    settingsErrorShown = true;
-                    MessageBox.Show($"{SettingsPath} cannot be read, default settings are used until it is fixed." +
-                        $"{Environment.NewLine}The launcher does not change the file.{Environment.NewLine}{Environment.NewLine}{error}",
-                        "Universal Valve Toolbox", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }
+                if (settingsBroken)
+                    SettingsError = $"{SettingsPath} cannot be read, default settings are used until it is fixed." +
+                        $"{Environment.NewLine}The launcher does not change the file.{Environment.NewLine}{Environment.NewLine}{error}";
                 return result;
             }
 
@@ -44,38 +42,44 @@ namespace UniversalValveToolbox.Model.Provider {
 
                 if (settingsBroken)
                     return;
-                JsonFileUtil.WriteValue(SettingsPath, value);
+                JsonFileUtil.WriteValue(SettingsPath, value, UvtJsonContext.Default.SettingsDtoModel);
             }
         }
 
         public EngineDtoModel[] Engines {
             get {
                 validateJsonFolder();
-                return JsonFileUtil.ReadValues<EngineDtoModel>(EnginesPath);
+                return JsonFileUtil.ReadValues(EnginesPath, UvtJsonContext.Default.EngineDtoModel);
             }
         }
 
         public AddonDtoModel[] Addons {
             get {
                 validateJsonFolder();
-                return JsonFileUtil.ReadValues<AddonDtoModel>(AddonsPath);
+                return JsonFileUtil.ReadValues(AddonsPath, UvtJsonContext.Default.AddonDtoModel);
             }
         }
 
         public ProjectDtoModel[] Projects {
             get {
                 validateJsonFolder();
-                return JsonFileUtil.ReadValues<ProjectDtoModel>(ProjectsPath);
+                return JsonFileUtil.ReadValues(ProjectsPath, UvtJsonContext.Default.ProjectDtoModel);
             }
         }
+
+        public static void SaveProjects(List<ProjectDtoModel> projects) =>
+            JsonFileUtil.SaveValues(ProjectsPath, "json", projects, UvtJsonContext.Default.ProjectDtoModel);
+
+        public static void SaveAddons(List<AddonDtoModel> addons) =>
+            JsonFileUtil.SaveValues(AddonsPath, "json", addons, UvtJsonContext.Default.AddonDtoModel);
 
         private void validateJsonFolder() {
             if (!Directory.Exists(JsonRootPath)) {
                 Directory.CreateDirectory(JsonRootPath);
-            } 
+            }
         }
 
-        private static SettingsDtoModel GenerateDefaultSettings()  {
+        private static SettingsDtoModel GenerateDefaultSettings() {
             var result = new SettingsDtoModel();
             result.Language = "en-US"; //may be fix in future
 
@@ -88,7 +92,6 @@ namespace UniversalValveToolbox.Model.Provider {
             result.AvailableLanguages = listLang.ToArray();
 
             return result;
-
         }
     }
 }

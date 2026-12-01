@@ -1,9 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel;
-using System.IO;
 using System.Runtime.CompilerServices;
-using System.Windows.Forms;
-using Newtonsoft.Json;
 
 namespace UniversalValveToolbox.Base {
     public abstract class DtoModel : INotifyPropertyChanged {

@@ -5,10 +5,10 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>UniversalValveToolbox</RootNamespace>
     <AssemblyName>UniversalValveToolbox</AssemblyName>
     <ApplicationIcon>toolbox.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
@@ -17,9 +17,10 @@
     <Description>Universal Valve Toolbox</Description>
     <Product>Universal Valve Toolbox</Product>
     <Copyright>Copyright © EpicMorg</Copyright>
-    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
-    <ApplicationVisualStyles>true</ApplicationVisualStyles>
-    <ForceDesignerDpiUnaware>true</ForceDesignerDpiUnaware>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- JSON uses a source-generated context (Utils\UvtJsonContext.cs), not reflection -->
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+    <AvaloniaVersion>12.2.0</AvaloniaVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -32,7 +33,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="EpicMorg.VGUI.Avalonia" Version="0.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
   </ItemGroup>
 
   <!--
@@ -67,35 +74,12 @@
     <None Include="Native\steam_api64.dll" Condition="'$(Platform)' == 'x64'" Link="steam_api64.dll" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
-  <!-- Strongly typed resources (translations + Resources.resx) and settings -->
+  <!-- Strongly typed translations (Weblate): Properties\translations\*.resx + *.Designer.cs -->
   <ItemGroup>
-    <EmbeddedResource Update="Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <Compile Update="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Resources.resx</DependentUpon>
-    </Compile>
-    <None Update="Properties\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
-    <Compile Update="Properties\Settings.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-      <DependentUpon>Settings.settings</DependentUpon>
-    </Compile>
     <EmbeddedResource Update="Properties\translations\*.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>%(Filename).Designer.cs</LastGenOutput>
     </EmbeddedResource>
-  </ItemGroup>
-
-  <!-- Unused owner-drawn combo box, never was in the build -->
-  <ItemGroup>
-    <Compile Remove="UI\View\**" />
   </ItemGroup>
 
   <!-- Catalogs next to the exe (settings.json, projects and addon templates are created/edited by the user, not shipped) -->

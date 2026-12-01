@@ -42,7 +42,8 @@ namespace UniversalValveToolbox.Model.ViewModel {
 
         public ProjectDtoModel SelectProject {
             get {
-                if (projects == null || projects.Length == 0)
+                // the combo box briefly reports -1 while its items are replaced
+                if (projects == null || selectProjectIndex < 0 || selectProjectIndex >= projects.Length)
                     return null;
 
                 return projects[selectProjectIndex];
@@ -66,6 +67,6 @@ namespace UniversalValveToolbox.Model.ViewModel {
             }
         }
 
-        public EngineDtoModel SelectEngine => engines[selectEngineIndex];
+        public EngineDtoModel SelectEngine => engines != null && selectEngineIndex >= 0 && selectEngineIndex < engines.Length ? engines[selectEngineIndex] : null;
     }
 }

@@ -1,0 +1,37 @@
+<vgui:VguiWindow xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:vgui="using:EpicMorg.VGUI.Avalonia.Controls"
+                 xmlns:t="using:UniversalValveToolbox.Properties.translations"
+                 x:Class="UniversalValveToolbox.Views.AboutWindow"
+                 Title="{x:Static t:Forms.About_Title}"
+                 Width="440" SizeToContent="Height" CanResize="False"
+                 ShowMinimizeButton="False" ShowMaximizeButton="False"
+                 WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="4,4,4,2" Spacing="8">
+        <DockPanel>
+            <Image DockPanel.Dock="Left" Source="/Assets/toolbox64.png" Width="64" Height="64"
+                   VerticalAlignment="Top" Margin="0,0,12,0" />
+            <StackPanel Spacing="2">
+                <TextBlock x:Name="TitleText" FontWeight="Bold" />
+                <TextBlock x:Name="VersionText" />
+                <TextBlock x:Name="CopyrightText" />
+                <TextBlock x:Name="CautionText" Foreground="{DynamicResource VguiTextDim}" TextWrapping="Wrap" />
+            </StackPanel>
+        </DockPanel>
+
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Label Content="{x:Static t:Forms.About_labelIconsBy}" />
+            <HyperlinkButton Content="Freepik" NavigateUri="https://www.flaticon.com/authors/freepik" />
+            <HyperlinkButton Content="Those Icons" NavigateUri="https://www.flaticon.com/authors/those-icons" />
+            <HyperlinkButton Content="Smashicons" NavigateUri="https://www.flaticon.com/authors/smashicons" />
+            <HyperlinkButton Content="flaticon.com" NavigateUri="https://www.flaticon.com/" />
+        </StackPanel>
+
+        <vgui:GroupBox Header="{x:Static t:Forms.About_groupBox1}">
+            <StackPanel x:Name="LibrariesPanel" Spacing="2" />
+        </vgui:GroupBox>
+
+        <Button x:Name="OkButton" Content="{x:Static t:Forms.About_buttonOK}" IsDefault="True" IsCancel="True"
+                HorizontalAlignment="Right" />
+    </StackPanel>
+</vgui:VguiWindow>

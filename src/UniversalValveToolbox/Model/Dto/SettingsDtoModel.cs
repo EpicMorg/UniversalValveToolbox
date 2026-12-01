@@ -1,5 +1,5 @@
-﻿using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
+﻿
+using System.Text.Json.Serialization;
 using UniversalValveToolbox.Base;
 
 namespace UniversalValveToolbox.Model.Dto {
@@ -7,6 +7,7 @@ namespace UniversalValveToolbox.Model.Dto {
         private string lastSelectedProject;
         private string[] availableLanguages;
         private string language;
+        private string theme;
         private string devenginepath = "C://";
         private string devenginename = "My Future Game (engine)";
         private ToolboxMod toolboxmod = ToolboxMod.retail;
@@ -30,7 +31,16 @@ namespace UniversalValveToolbox.Model.Dto {
             set => UpdateField(value, ref language);
         }
 
-        [JsonConverter(typeof(StringEnumConverter))]
+        /// <summary>
+        /// VGUI color scheme: a built-in scheme name (GoldSrc, Steam, Bloodlines, CsmTheme, CsmBlack) or the path
+        /// of a VGUI scheme .res file (relative paths are relative to the launcher folder). Null/empty: GoldSrc.
+        /// </summary>
+        public string Theme {
+            get => theme;
+            set => UpdateField(value, ref theme);
+        }
+
+        [JsonConverter(typeof(JsonStringEnumConverter<ToolboxMod>))]
         public ToolboxMod ToolboxMod
         {
             get => toolboxmod;

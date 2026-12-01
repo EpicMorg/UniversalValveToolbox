@@ -1,0 +1,61 @@
+<vgui:VguiWindow xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:vgui="using:EpicMorg.VGUI.Avalonia.Controls"
+                 xmlns:t="using:UniversalValveToolbox.Properties.translations"
+                 xmlns:vm="using:UniversalValveToolbox.Model.ViewModel"
+                 xmlns:dto="using:UniversalValveToolbox.Model.Dto"
+                 x:Class="UniversalValveToolbox.Views.ProjectsWindow"
+                 x:DataType="vm:FormProjectViewModel"
+                 Title="{x:Static t:Forms.Projects_Title}"
+                 Width="520" SizeToContent="Height" CanResize="False"
+                 ShowMinimizeButton="False" ShowMaximizeButton="False"
+                 WindowStartupLocation="CenterOwner">
+    <Grid ColumnDefinitions="Auto,8,*,6,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="6" Margin="4,4,4,2">
+        <Grid.Styles>
+            <Style Selector="Label">
+                <Setter Property="HorizontalAlignment" Value="Right" />
+            </Style>
+        </Grid.Styles>
+
+        <Label Grid.Row="0" Content="{x:Static t:Forms.Projects_labelAddon}" Classes="accent" />
+        <ComboBox Grid.Row="0" Grid.Column="2" x:Name="ProjectBox" HorizontalAlignment="Stretch"
+                  ItemsSource="{Binding Projects}" SelectedIndex="{Binding SelectProjectIndex}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="dto:ProjectDtoModel">
+                    <TextBlock Text="{Binding Name}" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+        <StackPanel Grid.Row="0" Grid.Column="4" Orientation="Horizontal" Spacing="4">
+            <Button x:Name="NewButton" Content="{x:Static t:Forms.Projects_buttonNew}" />
+            <Button x:Name="RemoveButton" Content="{x:Static t:Forms.Projects_buttonRemove}" />
+        </StackPanel>
+
+        <Label Grid.Row="1" Content="{x:Static t:Forms.Projects_labelName}" />
+        <TextBox Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="3" Text="{Binding SelectProject.Name}" />
+
+        <Label Grid.Row="2" Content="{x:Static t:Forms.Projects_labelPath}" />
+        <TextBox Grid.Row="2" Grid.Column="2" x:Name="PathBox" Text="{Binding SelectProject.Path}" />
+        <Button Grid.Row="2" Grid.Column="4" x:Name="BrowseButton" Content="{x:Static t:Forms.Projects_buttonBrowse}" />
+
+        <Label Grid.Row="3" Content="{x:Static t:Forms.Projects_labelArgs}" />
+        <TextBox Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="3" Text="{Binding SelectProject.Args}" />
+
+        <Label Grid.Row="4" Content="{x:Static t:Forms.Projects_labelLinkedEngine}" />
+        <ComboBox Grid.Row="4" Grid.Column="2" Grid.ColumnSpan="3" x:Name="EngineBox" HorizontalAlignment="Stretch"
+                  ItemsSource="{Binding Engines}" SelectedIndex="{Binding SelectEngineIndex}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="dto:EngineDtoModel">
+                    <TextBlock Text="{Binding Name}" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <StackPanel Grid.Row="5" Grid.ColumnSpan="5" Orientation="Horizontal" Spacing="6"
+                    HorizontalAlignment="Right" Margin="0,8,0,0">
+            <Button x:Name="OkButton" Content="{x:Static t:Forms.Projects_buttonOK}" IsDefault="True" />
+            <Button x:Name="CancelButton" Content="{x:Static t:Forms.Projects_buttonCancel}" IsCancel="True" />
+            <Button x:Name="ApplyButton" Content="{x:Static t:Forms.Projects_buttonApply}" />
+        </StackPanel>
+    </Grid>
+</vgui:VguiWindow>

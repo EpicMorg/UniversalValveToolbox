@@ -1,0 +1,35 @@
+<vgui:VguiWindow xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:vgui="using:EpicMorg.VGUI.Avalonia.Controls"
+                 xmlns:t="using:UniversalValveToolbox.Properties.translations"
+                 xmlns:vm="using:UniversalValveToolbox.Model.ViewModel"
+                 x:Class="UniversalValveToolbox.Views.SettingsWindow"
+                 x:DataType="vm:SettingsViewModel"
+                 Title="{x:Static t:Forms.Settings_Title}"
+                 Width="380" SizeToContent="Height" CanResize="False"
+                 ShowMinimizeButton="False" ShowMaximizeButton="False"
+                 WindowStartupLocation="CenterOwner">
+    <Grid ColumnDefinitions="Auto,8,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="6" Margin="4,4,4,2">
+        <Grid.Styles>
+            <Style Selector="Label">
+                <Setter Property="HorizontalAlignment" Value="Right" />
+            </Style>
+        </Grid.Styles>
+
+        <Label Grid.Row="0" Content="{x:Static t:Forms.Settings_labelLang}" />
+        <ComboBox Grid.Row="0" Grid.Column="2" HorizontalAlignment="Stretch"
+                  ItemsSource="{Binding Languages}" SelectedIndex="{Binding SelectedLanguageIndex}" />
+
+        <Label Grid.Row="1" Content="{x:Static t:Forms.Settings_labelTheme}" />
+        <ComboBox Grid.Row="1" Grid.Column="2" x:Name="ThemeBox" HorizontalAlignment="Stretch" />
+
+        <Label Grid.Row="2" Content="{x:Static t:Forms.Settings_labelTranslationBy}" />
+        <TextBlock Grid.Row="2" Grid.Column="2" x:Name="AuthorText" VerticalAlignment="Center" />
+
+        <StackPanel Grid.Row="3" Grid.ColumnSpan="3" Orientation="Horizontal" Spacing="6"
+                    HorizontalAlignment="Right" Margin="0,8,0,0">
+            <Button x:Name="OkButton" Content="{x:Static t:Forms.Settings_buttonOK}" IsDefault="True" />
+            <Button x:Name="CancelButton" Content="{x:Static t:Forms.Settings_buttonCancel}" IsCancel="True" />
+        </StackPanel>
+    </Grid>
+</vgui:VguiWindow>

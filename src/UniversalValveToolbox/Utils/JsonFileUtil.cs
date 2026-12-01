@@ -1,15 +1,17 @@
-﻿using Newtonsoft.Json;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 
 namespace UniversalValveToolbox.Utils {
+    /// <summary>JSON catalog files (System.Text.Json, metadata from <see cref="UvtJsonContext"/>).</summary>
     static class JsonFileUtil {
-        public static T ReadValue<T>(string path) {
+        public static T ReadValue<T>(string path, JsonTypeInfo<T> type) {
             try {
-                return JsonConvert.DeserializeObject<T>(File.ReadAllText(path));
+                return JsonSerializer.Deserialize(File.ReadAllText(path), type);
             } catch (Exception) {
                 return default(T);
             }
@@ -20,14 +22,14 @@ namespace UniversalValveToolbox.Utils {
         /// a file that exists but cannot be parsed is left untouched (the user's config is not overwritten),
         /// <paramref name="error"/> says why and the default is returned.
         /// </summary>
-        public static T ReadValue<T>(string path, T fileDefaultValue, out string error) {
+        public static T ReadValue<T>(string path, T fileDefaultValue, JsonTypeInfo<T> type, out string error) {
             error = null;
             if (!File.Exists(path)) {
-                WriteValue(path, fileDefaultValue);
+                WriteValue(path, fileDefaultValue, type);
                 return fileDefaultValue;
             }
             try {
-                var result = JsonConvert.DeserializeObject<T>(File.ReadAllText(path));
+                var result = JsonSerializer.Deserialize(File.ReadAllText(path), type);
                 return result == null ? fileDefaultValue : result;
             } catch (Exception ex) {
                 error = ex.Message;
@@ -36,24 +38,23 @@ namespace UniversalValveToolbox.Utils {
         }
 
         /// <summary>All *.json files directly in the folder (subfolders such as addons\template are not read).</summary>
-        public static T[] ReadValues<T>(string directoryPath) {
+        public static T[] ReadValues<T>(string directoryPath, JsonTypeInfo<T> type) {
             if (!Directory.Exists(directoryPath)) {
                 Directory.CreateDirectory(directoryPath);
             }
 
-            return Directory.GetFiles(directoryPath, "*.json").Select(path => ReadValue<T>(path)).Where(value => value != null).ToArray();
+            return Directory.GetFiles(directoryPath, "*.json").Select(path => ReadValue(path, type)).Where(value => value != null).ToArray();
         }
 
-        public static List<T> ReadListValues<T>(string directoryPath) => new List<T>(ReadValues<T>(directoryPath));
-
-        public static void WriteValue<T>(string path, T value) => File.WriteAllText(path, JsonConvert.SerializeObject(value, Formatting.Indented));
+        public static void WriteValue<T>(string path, T value, JsonTypeInfo<T> type) =>
+            File.WriteAllText(path, JsonSerializer.Serialize(value, type));
 
         /// <summary>
         /// Replaces the *.json files directly in <paramref name="folderPath"/> with one file per value (named after
         /// ToString()). Other files and subfolders (e.g. addons\template) are kept. Equal names get " (2)", " (3)", ...
         /// so two items with the same name no longer overwrite each other.
         /// </summary>
-        public static void SaveValues<T>(string folderPath, string fileExtension, List<T> values) {
+        public static void SaveValues<T>(string folderPath, string fileExtension, List<T> values, JsonTypeInfo<T> type) {
             Directory.CreateDirectory(folderPath);
 
             // serialize everything first, so a failure does not leave the folder half-deleted
@@ -68,7 +69,7 @@ namespace UniversalValveToolbox.Utils {
                 for (var n = 2; files.ContainsKey(fileName); n++) {
                     fileName = $"{baseName} ({n}).{fileExtension}";
                 }
-                files[fileName] = JsonConvert.SerializeObject(item, Formatting.Indented);
+                files[fileName] = JsonSerializer.Serialize(item, type);
             }
 
             foreach (var old in Directory.GetFiles(folderPath, $"*.{fileExtension}")) {
