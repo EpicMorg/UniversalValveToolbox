@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Builds the release zips for x64 and x86:
     UniversalValveToolbox-<version>-<platform>.zip  - the bundle: launcher + tools\<Name>\
@@ -47,7 +47,7 @@ function Publish-App($project, $platform) {
     if ($NoBuild -and (Test-Path $dir)) { return $dir }
     Write-Host "Publishing $([IO.Path]::GetFileName($project)) $Configuration $platform (NativeAOT)"
     & dotnet publish $project -c $Configuration -r "win-$platform" -p:Platform=$platform -p:PublishAot=true `
-        --self-contained -o $dir -v:minimal -nologo
+        --self-contained -o $dir -v:minimal -nologo | Out-Host # not into the function's return value
     if ($LASTEXITCODE -ne 0) { throw "publish failed: $project ($platform)" }
     return $dir
 }
