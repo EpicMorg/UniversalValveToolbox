@@ -54,6 +54,8 @@ namespace UniversalValveToolbox.Views {
                 if (suppressEngineChanged)
                     return;
                 UpdateProjectList();
+                if (settings.GenerateGameConfig)
+                    GameConfigWriter.WriteIfMissing(EnginePath(SelectedEngine), SelectedEngine);
                 UpdateItems();
             };
             ProjectBox.SelectionChanged += (_, _) => {
@@ -141,6 +143,10 @@ namespace UniversalValveToolbox.Views {
             finally {
                 suppressEngineChanged = false;
             }
+
+            // create bin\GameConfig.txt for the selected engine when it is missing (Hammer needs it)
+            if (settings.GenerateGameConfig)
+                GameConfigWriter.WriteIfMissing(EnginePath(SelectedEngine), SelectedEngine);
 
             UpdateItems();
             UpdateStatusBar();
