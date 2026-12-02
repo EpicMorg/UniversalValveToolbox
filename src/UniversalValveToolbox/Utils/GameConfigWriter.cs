@@ -39,7 +39,7 @@ namespace UniversalValveToolbox.Utils {
             sb.AppendLine("\t\t\t\"Hammer\"");
             sb.AppendLine("\t\t\t{");
             for (var i = 0; i < fgds.Length; i++)
-                sb.AppendLine($"\t\t\t\t\"GameData{i}\"\t\t\"{Path.Combine(binDir, fgds[i])}\"");
+                sb.AppendLine($"\t\t\t\t\"GameData{i}\"\t\t\"{fgds[i]}\"");
             sb.AppendLine("\t\t\t\t\"TextureFormat\"\t\t\"5\"");
             sb.AppendLine("\t\t\t\t\"MapFormat\"\t\t\"4\"");
             sb.AppendLine("\t\t\t\t\"DefaultTextureScale\"\t\t\"0.250000\"");
@@ -67,18 +67,18 @@ namespace UniversalValveToolbox.Utils {
         }
 
         /// <summary>
-        /// All .fgd files in the bin folder and in bin\level_editor\fgd, as GameData0, GameData1, … (sorted by name).
+        /// Full paths of all .fgd files in the bin folder and in bin\level_editor\fgd, as GameData0, GameData1, …
+        /// (sorted by name).
         /// </summary>
         private static string[] FindFgds(string binDir) {
-            var names = new List<string>();
+            var files = new List<string>();
             foreach (var dir in new[] { binDir, Path.Combine(binDir, "level_editor", "fgd") }) {
                 if (!Directory.Exists(dir))
                     continue;
-                foreach (var file in Directory.GetFiles(dir, "*.fgd"))
-                    names.Add(Path.GetFileName(file));
+                files.AddRange(Directory.GetFiles(dir, "*.fgd"));
             }
-            names.Sort(StringComparer.OrdinalIgnoreCase);
-            return names.ToArray();
+            files.Sort(StringComparer.OrdinalIgnoreCase);
+            return files.ToArray();
         }
     }
 }
