@@ -13,6 +13,7 @@ namespace UniversalValveToolbox.Model.Dto {
         private ToolboxMod toolboxmod = ToolboxMod.retail;
         private uint toolsappid = 480;
         private uint bundleappsid = 480;
+        private bool generategameconfig = true;
         private LocalEngineDtoModel[] localEngines = new LocalEngineDtoModel[0];
 
 
@@ -55,6 +56,16 @@ namespace UniversalValveToolbox.Model.Dto {
         {
             get => bundleappsid;
             set => UpdateField(value, ref bundleappsid);
+        }
+
+        /// <summary>
+        /// Create bin\GameConfig.txt (full paths) for the selected engine when it is missing, so Hammer and the
+        /// other SDK tools find the game. True by default.
+        /// </summary>
+        public bool GenerateGameConfig
+        {
+            get => generategameconfig;
+            set => UpdateField(value, ref generategameconfig);
         }
         public string DevEnginePath
         {
